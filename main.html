@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Seviyorum</title>
+    <style>
+        /* Genel Arka Plan */
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fff5f7; /* Çok açık pembe, göz yormayan arka plan */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Ana Kart Yapısı */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.3);
+            text-align: center;
+            width: 320px; /* Sabit ve minimal genişlik */
+            border: 1px solid #ffe4e1;
+        }
+
+        /* Fotoğraf Alanı */
+        .photo-frame {
+            width: 100%;
+            height: 250px; /* Fotoğrafın yüksekliği */
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Fotoğrafı kutuya sığdırır, bozmaz */
+        }
+
+        /* Buton Tasarımı */
+        button {
+            background: #ff85a2;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #ff477e;
+            transform: translateY(-2px);
+        }
+
+        /* Yazı Alanı */
+        #text-box {
+            margin-top: 20px;
+            min-height: 60px;
+        }
+
+        #yazi {
+            font-size: 22px;
+            color: #c2185b;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        #dil {
+            font-size: 13px;
+            color: #f06292;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="photo-frame">
+            <img src="resim.jpg" alt="Bizim Fotoğrafımız">
+        </div>
+
+        <button onclick="degistir()">Press ❤️</button>
+
+        <div id="text-box">
+            <p id="yazi">Seni Seviyorum</p>
+            <div id="dil">Türkçe</div>
+        </div>
+    </div>
+
+    <script>
+        const diller = [
+            {t: "Ek is lief vir jou", l: "Afrikaans"}, {t: "Te dua", l: "Arnavutça"}, {t: "Afekrishalehou", l: "Amharca"},
+            {t: "Ana Behibak", l: "Arapça"}, {t: "Yes kez sirum em", l: "Ermenice"}, {t: "Mi stimabo", l: "Aruba"},
+            {t: "Men seni severam", l: "Azerice"}, {t: "Maite zaitut", l: "Baskça"}, {t: "Ami tomAy bhAlobAshi", l: "Bengali"},
+            {t: "Obicham te", l: "Bulgarca"}, {t: "T'estimo", l: "Katalanca"}, {t: "Wo ai ni", l: "Çince (Mandarin)"},
+            {t: "Volim te", l: "Hırvatça/Boşnakça"}, {t: "Miluji te", l: "Çekçe"}, {t: "Jeg elsker dig", l: "Danca"},
+            {t: "Ik hou van jou", l: "Flemenkçe"}, {t: "I love you", l: "İngilizce"}, {t: "Mi amas vin", l: "Esperanto"},
+            {t: "Ma armastan sind", l: "Estonca"}, {t: "Tora dust midaram", l: "Farsça"}, {t: "Mina rakastan sinua", l: "Fince"},
+            {t: "Je t'aime", l: "Fransızca"}, {t: "Ich liebe dich", l: "Almanca"}, {t: "S'agapo", l: "Yunanca"},
+            {t: "Aloha wau ia 'oe", l: "Hawaii Dili"}, {t: "Ani ohev otach", l: "İbranice"}, {t: "Main tumse pyar karta hun", l: "Hintçe"},
+            {t: "Szeretlek", l: "Macarca"}, {t: "Ég elska þig", l: "İzlandaca"}, {t: "Saya cinta kamu", l: "Endonezyaca"},
+            {t: "Taim i' ngra leat", l: "İrlandaca"}, {t: "Ti amo", l: "İtalyanca"}, {t: "Aishiteru", l: "Japonca"},
+            {t: "Saranghae", l: "Korece"}, {t: "Te amo", l: "Latince/İspanyolca"}, {t: "Es tevi milu", l: "Letonca"},
+            {t: "Aš tave myliu", l: "Litvanyaca"}, {t: "Te sakam", l: "Makedonca"}, {t: "Inħobbok", l: "Maltaca"},
+            {t: "Bi chamd khairtai", l: "Moğolca"}, {t: "Jeg elsker deg", l: "Norveççe"}, {t: "Kocham cię", l: "Polonca"},
+            {t: "Eu te amo", l: "Portekizce"}, {t: "Te iubesc", l: "Rumence"}, {t: "Ya lyublyu tebya", l: "Rusça"},
+            {t: "Ljubim te", l: "Slovence"}, {t: "Waan kujeclahay", l: "Somalice"}, {t: "Jag älskar dig", l: "İsveççe"},
+            {t: "Mahal kita", l: "Tagalog"}, {t: "Phom Rak Khun", l: "Tayca"}, {t: "Seni seviyorum", l: "Türkçe"},
+            {t: "Ya tebe kohayu", l: "Ukraynaca"}, {t: "Anh yeu em", l: "Vietnamca"}, {t: "Ikh hob dikh lib", l: "Yidiş"},
+            {t: "Mo ni ife re", l: "Yoruba"}, {t: "Ndinokuda", l: "Shona"}
+        ];
+
+        function degistir() {
+            const index = Math.floor(Math.random() * diller.length);
+            const yazi = document.getElementById('yazi');
+            const dil = document.getElementById('dil');
+            
+            // Basit bir geçiş efekti
+            yazi.style.opacity = 0;
+            setTimeout(() => {
+                yazi.innerText = diller[index].t;
+                dil.innerText = diller[index].l;
+                yazi.style.opacity = 1;
+            }, 100);
+        }
+    </script>
+
+</body>
+</html>
